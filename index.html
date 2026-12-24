@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Churrasqueira da Bebeth</title>
+<style>
+*{margin:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#fff7ed;color:#2b1608;padding-bottom:80px}
+header{background:#7c1d02;color:#fff;text-align:center;padding:28px 16px}
+header img{width:110px;height:110px;object-fit:cover;border-radius:50%}
+h1{font-size:34px;margin:12px 0 4px}
+.capa{width:100%;height:300px;object-fit:cover}
+section{padding:28px 16px;max-width:900px;margin:auto}
+h2{font-size:28px;margin-bottom:16px;color:#9a2403}
+.grelha{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.cartao{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 18px #0002}
+.cartao img{width:100%;height:210px;object-fit:cover}
+.cartao div{padding:16px}
+.preco{font-size:24px;font-weight:bold;color:#c2410c;margin:8px 0}
+.botao{display:block;background:#16a34a;color:#fff;text-align:center;text-decoration:none;padding:13px;border-radius:12px;font-weight:bold;margin-top:12px}
+.lista{background:#fff;border-radius:18px;padding:20px;line-height:2;box-shadow:0 4px 18px #0002}
+.fixo{position:fixed;left:12px;right:12px;bottom:12px;background:#16a34a;color:#fff;text-align:center;text-decoration:none;padding:16px;border-radius:16px;font-size:18px;font-weight:bold}
+footer{background:#2b1608;color:#fff;text-align:center;padding:28px 16px;line-height:1.8}
+footer a{color:#fdba74}
+</style>
+</head>
+<body>
+<header>
+<img src="logo.jpg" alt="Churrasqueira da Bebeth">
+<h1>Churrasqueira da Bebeth</h1>
+<p>Sempre ao seu lado</p>
+</header>
+<img class="capa" src="frango.jpg" alt="Frango assado">
+<section>
+<h2>Os Nossos Menus</h2>
+<div class="grelha" id="menus"></div>
+</section>
+<section>
+<h2>Refeições de Fim de Semana</h2>
+<div class="lista">Cabidela • Arroz de pato • Bacalhau com natas • Cachupa • Bacalhau à Brás • Feijoada • Moamba</div>
+</section>
+<section>
+<h2>Grelhados</h2>
+<div class="lista">Picanha • Entremeada • Febras • Salsicha fresca • Frango assado • Costeletas • Mista de carnes • Chouriço assado</div>
+</section>
+<footer>
+<p><strong>Churrasqueira da Bebeth</strong></p>
+<p>Rua de Belfast, loja 5<br>Mercado de Casal de Cambra</p>
+<p><a href="tel:+351962069609">962 069 609</a></p>
+<p><a href="https://www.instagram.com/churrasqueiradabebeth">@churrasqueiradabebeth</a></p>
+</footer>
+<a class="fixo" href="https://wa.me/351962069609">Encomendar no WhatsApp</a>
+<script>
+const menus=[
+["Menu Estudante","estudante.jpg","6,50€","Frango, batatas, arroz com ou sem feijão + bebida. Com cartão de estudante."],
+["Menu Sénior","senior.jpg","8,95€","1/4 de frango, batata frita ou arroz e feijão preto + bebida."],
+["Menu Single","single.jpg","","1/2 frango, arroz, feijão preto, batata e bebida."],
+["Menu Familiar","","","Para partilhar em família."],
+["Menu Hambúrguer","Hamburguer.jpg","8,95€","Hambúrguer, batata frita + bebida."],
+["Menu Salsicha","","8,95€","Salsicha, batata frita, arroz e feijão preto + bebida."],
+["Grelhada Mista","grelhada.jpg","10,00€","Picanha, entremeada, salsicha, frango, batata frita, arroz e feijão + bebida."],
+["Chouriço Assado","chouriço.jpg","","Chouriço assado na brasa."]
+];
+document.getElementById("menus").innerHTML=menus.map(m=>`
+<article class="cartao">
+${m[1]?`<img src="${m[1]}" alt="${m[0]}">`:""}
+<div><h3>${m[0]}</h3>
+${m[2]?`<p class="preco">${m[2]}</p>`:""}
+<p>${m[3]}</p>
+<a class="botao" href="https://wa.me/351962069609?text=${encodeURIComponent("Olá! Quero encomendar: "+m[0])}">Encomendar</a>
+</div></article>`).join("");
+</script>
+</body>
+</html>
